@@ -39,34 +39,26 @@ export const stage = [
     year: "Depuis 6 ans",
     title: "Chorégraphe",
     place: "C Comme Comédie, Vendargues",
-    text: "Création des chorégraphies de comédie musicale pour l'association : conception, transmission aux artistes et mise en scène des tableaux dansés.",
-  },
-  {
-    year: "[Année]",
-    title: "[Titre du spectacle]",
-    place: "[Ton rôle · troupe ou lieu]",
-    text: "[Une phrase sur ce spectacle : ton rôle, le public, ce que tu en as retiré.]",
-  },
-  {
-    year: "[Année]",
-    title: "[Titre du spectacle]",
-    place: "[Ton rôle · troupe ou lieu]",
-    text: "[Une phrase sur ce spectacle.]",
-  },
-];
-
-// Distinctions liées à la création / aux études
-export const creations = [
-  {
-    year: "2026",
-    title: "Prix d'excellence",
-    place: "IUT de Béziers · BUT MMI",
-    text: "Prix d'excellence remis par l'IUT de Béziers dans le cadre du BUT MMI.",
+    text: "Création des chorégraphies de comédie musicale pour l'association : conception, transmission aux artistes (environ 20 adultes débutants) et mise en scène des tableaux dansés.",
   },
   {
     year: "2025",
-    title: "Trophée de bronze",
-    place: "Concours vidéo « Je filme ma formation »",
-    text: "Vidéo promotionnelle de 3 minutes de la formation BUT MMI de l'IUT de Béziers, réalisée en équipe.",
+    title: "Rouge bohème",
+    place: "Interprète - chorégraphe · C Comme Comédie, Vendargues",
+    text: "J'interprête le rôle de Babydoll dans ce spectacle de comédie musicale, inspiré du musical 'Moulin Rouge', et j'ai également créé les chorégraphies d'une partie des tableaux dansés.",
   },
+  {
+    year: "2023",
+    title: "Broadway Show Effroi : Le Retour",
+    place: "Interprète - chorégraphe · C Comme Comédie, Vendargues",
+    text: "J'interprête le rôle de Mercredi Addams dans ce spectacle de comédie musicale, inspiré de nombreux musical comme 'La Famille Addams', 'Le Fantome de l'Opéra' et 'The rocky Horror Show'. J'ai également créé les chorégraphies d'une partie des tableaux dansés.",
+  },
+];
+
+export const videos = [
+  { label: "Solo 2019", url: "https://youtu.be/-AVMpgeFulI" },
+  { label: "Trio 2019", url: "https://youtu.be/CWFqW6B_jUs" },
+  { label: "Hilo 2019", url: "https://youtu.be/9xzD57DyOI8" },
+  { label: "Trio 2020 - International", url: "https://youtu.be/bxobcKxUtgw" },
+  { label: "Trio 2024", url: "https://youtu.be/TArmFwp6lds" },
 ];

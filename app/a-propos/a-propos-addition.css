@@ -1,0 +1,220 @@
+/* ============================================================
+   Page « À propos » fusionnée : ancre + chapitre artistique
+   Fichier à placer dans app/a-propos/ à côté de page.jsx
+   ============================================================ */
+
+/* Le header est fixe : on décale l'arrivée de l'ancre */
+html {
+  scroll-padding-top: 90px;
+}
+#parcours-artistique {
+  scroll-margin-top: 80px;
+}
+
+/* ---------- Bouton d'ancre : même gabarit que .btn, version "soft" ---------- */
+.btn.soft {
+  background: var(--blush);
+  border-color: var(--blush);
+  color: var(--ink);
+}
+.btn.soft:hover {
+  background: #efbfce;
+  border-color: #efbfce;
+  color: var(--ink);
+  box-shadow: 0 10px 24px rgba(179, 38, 107, 0.2);
+}
+.btn.soft:hover .arrow {
+  transform: translateY(3px);
+}
+
+/* ---------- Chapitre « Parcours artistique » ---------- */
+/* Chapitre : le fond se fond progressivement (plus de bord net) */
+.chapter {
+  position: relative;
+  padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 110px);
+}
+.chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(55% 45% at 90% 12%, rgba(232, 139, 180, 0.25), transparent 70%),
+    radial-gradient(50% 45% at 5% 75%, rgba(217, 198, 238, 0.4), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  pointer-events: none;
+}
+.chapter > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============ Rubans de transition ============ */
+.bridge {
+  position: relative;
+  z-index: 2;
+  height: clamp(190px, 24vw, 280px);
+  margin-top: calc(clamp(70px, 9vw, 130px) * -0.5);
+  overflow: hidden;
+}
+.bridge-band {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  top: 50%;
+  padding: 15px 0;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.bridge-band--blush {
+  background: var(--blush);
+  color: var(--ink);
+  transform: translateY(-50%) rotate(2.4deg);
+}
+.bridge-band--dark {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-50%) rotate(-2.4deg);
+}
+.bridge-band--dark em { color: var(--rose); }
+
+.bridge-track {
+  display: flex;
+  width: max-content;
+  animation: bridge-scroll 34s linear infinite;
+}
+.bridge-band--blush .bridge-track {
+  animation-direction: reverse;
+  animation-duration: 40s;
+}
+.bridge-half {
+  display: flex;
+  flex-shrink: 0;
+}
+.bridge-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding-right: 0.7em;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+}
+.bridge-word em {
+  font-style: normal;
+  font-size: 0.7em;
+}
+@keyframes bridge-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bridge-track { animation: none; }
+}
+.chapter-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.chapter-line {
+  width: 46px;
+  height: 1.5px;
+  background: var(--magenta);
+}
+.chapter-intro {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(30px, 6vw, 90px);
+  align-items: center;
+  margin-bottom: clamp(50px, 7vw, 90px);
+}
+.chapter-title {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+}
+
+/* Photo en arche avec contour décalé */
+.arch-wrap {
+  position: relative;
+  max-width: 380px;
+  margin-left: auto;
+}
+.arch-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(16px, 16px);
+  border: 1.5px solid var(--magenta);
+  border-radius: 999px 999px var(--radius) var(--radius);
+  opacity: 0.45;
+  pointer-events: none;
+}
+.arch-scene {
+  z-index: 1;
+}
+.arch-scene img {
+  object-position: center top;
+}
+
+@media (max-width: 900px) {
+  .chapter-intro { grid-template-columns: 1fr; }
+  .arch-wrap { margin: 0; max-width: 320px; }
+}
+@media (max-width: 560px) {
+  .btn.soft { width: 100%; justify-content: center; }
+}
+
+/* ---------- Pilules vidéo ---------- */
+.video-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 22px 8px 8px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow);
+  font-weight: 500;
+  transition: transform 0.3s ease, box-shadow 0.3s ease,
+    border-color 0.3s ease, color 0.3s ease;
+}
+.video-pill-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--magenta);
+  font-size: 0.7rem;
+  padding-left: 2px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.video-pill-out {
+  font-size: 0.85rem;
+  opacity: 0.45;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.video-pill:hover {
+  transform: translateY(-3px);
+  border-color: var(--rose);
+  box-shadow: var(--shadow-hover);
+  color: var(--magenta);
+}
+.video-pill:hover .video-pill-icon {
+  background: var(--magenta);
+  color: #fff;
+}
+.video-pill:hover .video-pill-out {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
