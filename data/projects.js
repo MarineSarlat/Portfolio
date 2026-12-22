@@ -53,6 +53,46 @@ export const projects = [
     ],
   },
   {
+    slug: "recits-en-bouteille",
+    title: "Site Récits en bouteille",
+    category: "Web",
+    year: "2026",
+    image: "/projets/recits.png",
+    fit: "contain",
+    summary:
+      "Réalisation d'une plateforme web Next.js pour écrire et partager des histoires courtes.",
+    tags: ["Web", "Développement", "Design"],
+    role: "Développement, design",
+    tools: "Next.js, React, CSS",
+    intro: [
+      "Projet de synthèse réalisé sous Next.js : une plateforme communautaire où chaque utilisateur peut créer ses propres histoires et lire celles des autres membres.",
+      "J’ai travaillé sur la connexion des utilisateurs, la page de création d’histoire et l’affichage dynamique de la liste des récits avec le nom de leur auteur. Le site charge ses données au fur et à mesure et distingue les visiteurs des membres connectés.",
+      <a href="https://github.com/MarineSarlat/02_LesAlchimistes.git" target="_blank" rel="noopener noreferrer">Cliquer ici pour consulter mon code source</a>,
+       <a href="https://02-les-alchimistes.vercel.app/" target="_blank" rel="noopener noreferrer">Cliquer ici pour visiter le site</a>,
+    ],
+    iframeUrl: "https://02-les-alchimistes.vercel.app/",
+   
+},
+  {
+    slug: "sauvons-noel-unity",
+    title: "Sauvons Noël ! : jeu vidéo d'aventure sous Unity",
+    category: "Jeu Vidéo",
+    year: "2026",
+    image: "/projets/sauvons-noel.png",
+    fit: "cover",
+    summary:
+      "Jeu 2D en vue de dessus créé sous Unity : le Père Noël doit éviter les skieurs, ramasser des objets dans le bon ordre et vaincre un méchant.",
+    tags: ["Unity", "C#", "Sound design"],
+    role: "Intégration, Développement, Design",
+    tools: "Unity, C#",
+    intro: [
+      "Jeu vidéo 2D créé sous Unity, composé de trois zones : une piste de ski à traverser, une zone d'énigme et un combat final contre un boss.",
+      "J'ai développé la gestion des collisions entre le joueur, les skieurs et les cadeaux du boss, ainsi que le système de vies en demi-coeurs, la collecte d'objets dans un ordre précis avec placement aléatoire, les tirs de cadeaux et les animations de chute et de ramassage. J'ai aussi conçu l'interface (écran d'intro, coeurs de vie, panneaux de victoire et de défaite) et intégré la musique et les effets sonores.",
+    ],
+    // Ajout de l'iframe interactive Itch.io
+    iframeUrl: "https://itch.io/embed-upload/21773094?color=333333",
+},
+  {
     slug: "site-wordpress-entreprise",
     title: "Refonte du site web pour la chanteuse Emilie Limie",
     category: "Web",
